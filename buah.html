@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Nama Buah-Buahan 🍓</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffe6f2 0%, #fff0f5 100%);
+      color: #4b2c2c;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #fcbad3, #ffdde1);
+      padding: 25px 0;
+      text-align: center;
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 2em;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #ff99aa;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      border-bottom: 4px solid #ffb6c1;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 12px 0;
+      border-bottom: 3px solid #fcbad3;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #d16d86;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff8fab;
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 50px 20px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #beranda { display: block; }
+
+    #beranda h2 {
+      font-family: 'Fredoka One', cursive;
+      color: #ff8fab;
+      font-size: 2.1em;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 0 #fff;
+    }
+
+    .intro {
+      max-width: 600px;
+      margin: 20px auto;
+      font-size: 1.1em;
+      background: #fff7fa;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+      color: #704747;
+    }
+
+    img.hero {
+      width: 220px;
+      border-radius: 50%;
+      margin: 25px auto;
+      display: block;
+      box-shadow: 0 6px 15px rgba(255, 105, 180, 0.3);
+      border: 6px solid #fff0f5;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .fruit-card {
+      width: 160px;
+      background: #fff0f5;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 8px 15px rgba(255, 182, 193, 0.3);
+      transition: transform 0.3s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .fruit-card:hover {
+      transform: scale(1.08);
+      background: #ffe3ed;
+    }
+
+    .fruit-card img {
+      width: 100%;
+      border-radius: 15px;
+      transition: transform 0.3s;
+    }
+
+    .fruit-card:hover img {
+      transform: rotate(-5deg);
+    }
+
+    .fruit-card p {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #d16d86;
+      font-family: 'Fredoka One', cursive;
+    }
+
+    footer {
+      background: linear-gradient(90deg, #fcbad3, #ffdde1);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+      font-weight: bold;
+      text-shadow: 1px 1px 0 #ff99aa;
+      border-top: 3px solid #ffb6c1;
+    }
+
+    .quiz {
+      margin-top: 40px;
+      background: #fff6fa;
+      display: inline-block;
+      padding: 20px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+    }
+
+    .quiz h3 {
+      font-family: 'Fredoka One', cursive;
+      color: #d16d86;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #fcbad3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff9ebd;
+    }
+    * {
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fff0f5 0%, #ffe6f2 100%);
+  color: #4b2c2c;
+  overflow-x: hidden;
+}
+
+header {
+  background: linear-gradient(90deg, #ff9aa2, #ffb6b9);
+  padding: 25px 0;
+  text-align: center;
+  color: #fff;
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.2em;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 #ff5e78;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  border-bottom: 4px solid #ff8fa3;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 12px 0;
+  border-bottom: 3px solid #ffb6c1;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+nav a {
+  text-decoration: none;
+  color: #ff6f91;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ff3f6c;
+  transform: scale(1.1);
+}
+
+section {
+  padding: 50px 20px;
+  text-align: center;
+  display: none;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#beranda { display: block; }
+
+#beranda h2,
+#tentang h2,
+#galeri h2 {
+  font-family: 'Fredoka One', cursive;
+  color: #ff80a1;
+  font-size: 2.2em;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+.intro {
+  max-width: 600px;
+  margin: 20px auto;
+  font-size: 1.15em;
+  background: #fff7fa;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+  color: #704747;
+  line-height: 1.6;
+}
+
+img.hero {
+  width: 240px;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: block;
+  box-shadow: 0 6px 15px rgba(255, 105, 180, 0.3);
+  border: 6px solid #fff0f5;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.fruit-card {
+  width: 160px;
+  background: #ffe6ee;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 8px 15px rgba(255, 182, 193, 0.3);
+  transition: transform 0.3s, background 0.3s;
+  cursor: pointer;
+}
+
+.fruit-card:hover {
+  transform: scale(1.08);
+  background: #ffdce6;
+}
+
+.fruit-card img {
+  width: 100%;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.fruit-card:hover img {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.fruit-card p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d16d86;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1em;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+footer {
+  background: linear-gradient(90deg, #fcbad3, #ffdde1);
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 50px;
+  font-weight: bold;
+  text-shadow: 1px 1px 0 #ff99aa;
+  border-top: 3px solid #ffb6c1;
+}
+
+.quiz {
+  margin-top: 40px;
+  background: #fff6fa;
+  display: inline-block;
+  padding: 20px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(255, 182, 193, 0.3);
+}
+
+.quiz h3 {
+  font-family: 'Fredoka One', cursive;
+  color: #d16d86;
+  margin-bottom: 10px;
+  font-size: 1.4em;
+}
+
+button {
+  background: linear-gradient(145deg, #ff94b7, #ffb6d9);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  margin: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+}
+
+button:hover {
+  background: #ff8fab;
+  transform: scale(1.05);
+}
+
+.team {
+  margin-top: 20px;
+  font-size: 1.1em;
+  color: #704747;
+  line-height: 1.6;
+}
+
+.team-member {
+  margin-bottom: 8px;
+}
+
+  </style>
+</head>
+<body>
+  <header>🍓 Belajar Nama Buah-Buahan 🍒</header>
+
+  <nav>
+    <a href="#" onclick="showPage('beranda')">🏠 Beranda</a>
+    <a href="#" onclick="showPage('tentang')">👩‍💻 Tentang</a>
+    <a href="#" onclick="showPage('galeri')">🍉 Galeri</a>
+  </nav>
+
+  <section id="beranda">
+    <h2>Selamat Datang di Dunia Buah! 🍇</h2>
+    <img src="https://pngimg.com/uploads/fruit/fruit_PNG5893.png" class="hero" alt="Buah-buahan">
+    <p class="intro">
+      Hai teman-teman! 🌸 Yuk belajar mengenal nama-nama buah yang lucu dan berwarna cantik!  
+      Setiap kali kamu klik buah, akan terdengar suara tring yang ceria! 🍓🍍🍌
+    </p>
+  </section>
+
+  <section id="tentang">
+    <h2>Tentang Kami 🍑</h2>
+    <p>Aplikasi ini dibuat oleh <b>Kelompok Buah Nusantara</b></p>
+    <div class="team">
+      <div class="team-member">🍎 Linda – Desainer UI</div>
+      <div class="team-member">🍌 Lilis – Programmer</div>
+      <div class="team-member">🍓 Sumi – Dokumentasi</div>
+      <div class="team-member">🍍 Aldi – Editor Konten</div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <h2>Galeri Buah 🍉</h2>
+    <p>Klik buah untuk mendengar suara “tring” dan tahu namanya!</p>
+     <audio id="tring-sound" preload="auto" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3f7f5db293.mp3?filename=notification-4-261539.mp3"></audio>
+
+
+    <div class="gallery">
+      <div class="fruit-card" onclick="playSound('Apel')">
+        <img src="https://pngimg.com/uploads/apple/apple_PNG12509.png" alt="Apel"><p>Apel</p>
+      </div>
+      <div class="fruit-card" onclick="playSound('Pisang')">
+        <img src="https://pngimg.com/uploads/banana/banana_PNG842.png" alt="Pisang"><p>Pisang</p>
+      </div>
+      <div class="fruit-card" onclick="playSound('Jeruk')">
+        <img src="https://pngimg.com/uploads/orange/orange_PNG807.png" alt="Jeruk"><p>Jeruk</p>
+      </div>
+      <div class="fruit-card" onclick="playSound('Anggur')">
+        <img src="https://pngimg.com/uploads/grape/grape_PNG2968.png" alt="Anggur"><p>Anggur</p>
+      </div>
+      <div class="fruit-card" onclick="playSound('Semangka')">
+        <img src="https://pngimg.com/uploads/watermelon/watermelon_PNG2960.png" alt="Semangka"><p>Semangka</p>
+      </div>
+      <div class="fruit-card" onclick="playSound('Stroberi')">
+        <img src="https://pngimg.com/uploads/strawberry/strawberry_PNG2630.png" alt="Stroberi"><p>Stroberi</p>
+      </div>
+      <div class="fruit-card" onclick="playSound('Nanas')">
+        <img src="https://pngimg.com/uploads/pineapple/pineapple_PNG2755.png" alt="Nanas"><p>Nanas</p>
+      </div>
+      <div class="fruit-card" onclick="playSound('Mangga')">
+        <img src="https://pngimg.com/uploads/mango/mango_PNG9181.png" alt="Mangga"><p>Mangga</p>
+      </div>
+    </div>
+
+    
+
+    <div class="quiz">
+      <h3>🎀 Kuis Buah Lucu!</h3>
+      <p id="quiz-question">Buah apa yang warnanya kuning dan panjang?</p>
+      <button onclick="checkAnswer('Pisang')">Pisang</button>
+      <button onclick="checkAnswer('Apel')">Apel</button>
+      <button onclick="checkAnswer('Jeruk')">Jeruk</button>
+      <p id="quiz-result" style="margin-top:10px; font-weight:bold;"></p>
+    </div>
+  </section>
+
+  <footer>© 2025 Kelompok Buah Nusantara 🍓 | Belajar Jadi Menyenangkan!</footer>
+
+  <!-- Suara "Tring" -->
+  <audio id="tring-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3f7f5db293.mp3?filename=notification-4-261539.mp3"></audio>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+      document.getElementById(pageId).style.display = 'block';
+    }
+
+    function playSound(fruit) {
+      const sound = document.getElementById('tring-sound');
+      sound.currentTime = 0;
+      sound.play();
+      setTimeout(() => alert("Kamu memilih buah: " + fruit + " 🍑"), 300);
+    }
+
+    function checkAnswer(answer) {
+      const result = document.getElementById('quiz-result');
+      if (answer === 'Pisang') {
+        result.innerHTML = "✅ Benar! Kamu pintar sekali! 🍌";
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "❌ Ups, salah! Coba lagi ya 💕";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Edukasi Buah</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f7fafc;
+    color: #2c3e50;
+  }
+
+  /* Navbar Atas */
+  nav {
+    background-color: #27ae60;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  nav h2 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav-links button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .nav-links button:hover,
+  .nav-links button.active {
+    border-bottom: 2px solid white;
+  }
+
+  /* Konten */
+  .content {
+    padding: 40px 60px;
+  }
+
+  h1 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+  }
+
+  p {
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* Galeri Buah */
+  .buah-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .buah-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .buah-card:hover {
+    transform: scale(1.05);
+  }
+
+  .buah-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  button.learn-btn {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button.learn-btn:hover {
+    background-color: #219150;
+  }
+
+  /* Modal Info Buah */
+  #infoModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    width: 300px;
+    text-align: center;
+  }
+
+  .close {
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* Login Screen */
+  #loginScreen {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #f6f9fc;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 200;
+  }
+
+  #loginScreen input {
+    padding: 8px;
+    margin: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <h2>🍎 EduBuah</h2>
+  <div class="nav-links">
+    <button id="btnBeranda" class="active" onclick="tampilkanHalaman('beranda')">🏠 Beranda</button>
+    <button id="btnGaleri" onclick="tampilkanHalaman('galeri')">🍉 Galeri</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+</nav>
+
+<!-- Konten Halaman -->
+<div class="content">
+  <!-- Halaman Beranda -->
+  <div id="beranda">
+    <h1>Selamat Datang di Aplikasi Edukasi Buah 🍍</h1>
+    <p>
+      Aplikasi ini membantu kamu mengenal berbagai macam buah dengan cara yang menyenangkan dan interaktif!  
+      Pelajari manfaat, warna, dan fakta unik setiap buah yang ada di sekitar kita.
+    </p>
+    <br>
+    <p>Mulai belajar dengan memilih menu <b>Galeri</b> di atas! 🍇</p>
+  </div>
+
+  <!-- Halaman Galeri -->
+  <div id="galeri" style="display:none;">
+    <h1>Galeri Buah</h1>
+    <div class="buah-container" id="buahContainer"></div>
+  </div>
+</div>
+
+<!-- Modal Info Buah -->
+<div id="infoModal">
+  <div class="modal-content">
+    <span class="close" onclick="tutupModal()">✖</span>
+    <h2 id="namaBuah"></h2>
+    <p id="faktaBuah"></p>
+  </div>
+</div>
+
+<!-- Login Screen -->
+<div id="loginScreen">
+  <h2>Masuk ke EduBuah</h2>
+  <input type="text" id="username" placeholder="Nama pengguna">
+  <input type="password" id="password" placeholder="Kata sandi">
+  <button onclick="login()">Masuk</button>
+</div>
+
+<script>
+const buahData = [
+  {
+    nama: "Apel",
+    gambar: "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg",
+    manfaat: "Kaya antioksidan, baik untuk jantung.",
+    fakta: "Apel bisa mengapung di air karena 25% bagian tubuhnya berisi udara!"
+  },
+  {
+    nama: "Pisang",
+    gambar: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg",
+    manfaat: "Sumber energi cepat dan tinggi kalium.",
+    fakta: "Pisang termasuk keluarga tanaman herbal, bukan pohon sejati!"
+  },
+  {
+    nama: "Jeruk",
+    gambar: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg",
+    manfaat: "Kaya vitamin C untuk daya tahan tubuh.",
+    fakta: "Satu pohon jeruk bisa menghasilkan hingga 60.000 bunga per tahun!"
+  },
+  {
+    nama: "Mangga",
+    gambar: "https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg",
+    manfaat: "Baik untuk pencernaan dan kesehatan kulit.",
+    fakta: "Mangga berasal dari India dan sudah dibudidayakan lebih dari 4.000 tahun."
+  }
+];
+
+function tampilkanBuah() {
+  const container = document.getElementById("buahContainer");
+  container.innerHTML = "";
+  buahData.forEach((buah, i) => {
+    container.innerHTML += `
+      <div class="buah-card">
+        <img src="${buah.gambar}" alt="${buah.nama}">
+        <h3>${buah.nama}</h3>
+        <p>${buah.manfaat}</p>
+        <button class="learn-btn" onclick="tampilkanFakta(${i})">Pelajari Lagi</button>
+      </div>
+    `;
+  });
+}
+
+function tampilkanFakta(i) {
+  document.getElementById("namaBuah").innerText = buahData[i].nama;
+  document.getElementById("faktaBuah").innerText = buahData[i].fakta;
+  document.getElementById("infoModal").style.display = "flex";
+}
+
+function tutupModal() {
+  document.getElementById("infoModal").style.display = "none";
+}
+
+function tampilkanHalaman(halaman) {
+  document.getElementById("beranda").style.display = "none";
+  document.getElementById("galeri").style.display = "none";
+  document.getElementById(halaman).style.display = "block";
+
+  document.querySelectorAll(".nav-links button").forEach(btn => btn.classList.remove("active"));
+  event.target.classList.add("active");
+}
+
+function logout() {
+  document.getElementById("loginScreen").style.display = "flex";
+}
+
+function login() {
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+  if (user === "admin" && pass === "123") {
+    document.getElementById("loginScreen").style.display = "none";
+    alert("Login berhasil! Selamat datang, " + user);
+  } else {
+    alert("Nama pengguna atau kata sandi salah!");
+  }
+}
+
+tampilkanBuah();
+</script>
+
+</body>
+</html>
